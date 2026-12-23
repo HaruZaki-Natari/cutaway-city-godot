@@ -16,17 +16,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Export Templates
-        run: |
-          mkdir -v -p ~/.local/share/godot/export_templates/4.3.stable
-          mv /root/.local/share/godot/export_templates/4.3.stable/* ~/.local/share/godot/export_templates/4.3.stable/ || true
+      - name: Check templates
+        run: ls -la ~/.local/share/godot/export_templates/ || true
 
       - name: Prepare build directory
         run: mkdir -v -p build/android
 
       - name: Export Android APK (Debug)
-        run: |
-          godot --headless --verbose --export-debug "Android" build/android/CutawayCity.apk
+        run: godot --headless --verbose --export-debug "Android" build/android/CutawayCity.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
