@@ -1,0 +1,35 @@
+name: Build Godot 4 Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Export Debug APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Export Templates
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/4.3.stable
+          mv /root/.local/share/godot/export_templates/4.3.stable/* ~/.local/share/godot/export_templates/4.3.stable/ || true
+
+      - name: Prepare build directory
+        run: mkdir -v -p build/android
+
+      - name: Export Android APK (Debug)
+        run: |
+          godot --headless --verbose --export-debug "Android" build/android/CutawayCity.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CutawayCity-APK
+          path: build/android/CutawayCity.apk
