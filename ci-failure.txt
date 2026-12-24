@@ -3,8 +3,8 @@ CI failure diagnostics
 Downloading Godot release assets via gh CLI...
 Unpacking templates...
 total 1925956
-drwxr-xr-x 2 runner runner      4096 Dec 24 05:12 .
-drwxr-xr-x 7 runner runner      4096 Dec 24 05:12 ..
+drwxr-xr-x 2 runner runner      4096 Dec 24 05:22 .
+drwxr-xr-x 7 runner runner      4096 Dec 24 05:21 ..
 -rw-r--r-- 1 runner runner 123921270 Mar 26  2025 android_debug.apk
 -rw-r--r-- 1 runner runner 104336601 Mar 26  2025 android_release.apk
 -rw-r--r-- 1 runner runner 209083432 Mar 26  2025 android_source.zip
