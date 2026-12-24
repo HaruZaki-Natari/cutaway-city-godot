@@ -1,5 +1,6 @@
 .godot/
 build/
 .godot-bin/
+/android/
 *.log
 ci-failure.txt

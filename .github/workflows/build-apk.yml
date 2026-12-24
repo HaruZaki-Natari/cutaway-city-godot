@@ -86,6 +86,20 @@ jobs:
             exit 1
           fi
 
+      - name: Install Android build template
+        run: |
+          set -e
+          TPL="$HOME/.local/share/godot/export_templates/4.4.1.stable/android_source.zip"
+          mkdir -p "$RUNNER_TEMP/android_tpl"
+          unzip -oq "$TPL" -d "$RUNNER_TEMP/android_tpl"
+          if [ -d "$RUNNER_TEMP/android_tpl/android" ]; then
+            cp -r "$RUNNER_TEMP/android_tpl/android" ./android
+          else
+            mkdir -p ./android
+            cp -r "$RUNNER_TEMP/android_tpl/"* ./android/
+          fi
+          ls -la android | head -20
+
       - name: Export Android APK (Debug)
         run: |
           set -o pipefail
