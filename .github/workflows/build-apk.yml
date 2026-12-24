@@ -47,17 +47,25 @@ jobs:
       - name: Download Godot and Android export templates
         if: steps.godot-cache.outputs.cache-hit != 'true'
         run: |
+          set -o pipefail
+          (
           set -e
           mkdir -p .godot-bin "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          curl -fL --retry 3 -o godot.zip \
+          echo "Downloading Godot binary..."
+          curl -fL --retry 3 --retry-delay 3 -o godot.zip \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_linux.x86_64.zip"
           unzip -oq godot.zip -d .godot-bin
           chmod +x "$GODOT_BIN"
-          curl -fL --retry 3 -o templates.tpz \
+          echo "Downloading export templates..."
+          curl -fL --retry 3 --retry-delay 3 -o templates.tpz \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_export_templates.tpz"
+          echo "Unpacking templates..."
           unzip -oq templates.tpz
+          ls -la templates | head -20
           cp -r templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
           rm -rf templates templates.tpz godot.zip
+          echo "Download step finished"
+          ) 2>&1 | tee -a ci.log
 
       - name: Verify toolchain
         run: |
@@ -117,9 +125,11 @@ jobs:
         run: |
           {
             echo "CI failure diagnostics"
-            echo "=== import.log ==="
+            echo "=== ci.log (tail 200) ==="
+            tail -n 200 ci.log 2>/dev/null || true
+            echo "=== import.log (tail 100) ==="
             tail -n 100 import.log 2>/dev/null || true
-            echo "=== export.log ==="
+            echo "=== export.log (tail 120) ==="
             tail -n 120 export.log 2>/dev/null || true
           } > ci-failure.txt
           git config user.name "github-actions[bot]"
