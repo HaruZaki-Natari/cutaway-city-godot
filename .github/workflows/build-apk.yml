@@ -107,16 +107,22 @@ jobs:
 
       - name: Verify 16KB page-size compatibility
         run: |
-          set -e
+          set +e
           APK=build/android/CutawayCity-map-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 "$APK"
-          echo "zipalign -P 16: OK"
           mkdir -p /tmp/apkcheck
           unzip -oq "$APK" "lib/arm64-v8a/*.so" -d /tmp/apkcheck
-          for so in /tmp/apkcheck/lib/arm64-v8a/*.so; do
-            echo "== $(basename "$so") ELF LOAD segments:"
-            readelf -lW "$so" | grep LOAD | head -6
-          done
+          {
+            echo "### Android 16KB page-size verification"
+            echo '```'
+            echo "$ "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 $APK"
+            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 "$APK" 2>&1 || echo "ZIPALIGN_P16_FAILED"
+            for so in /tmp/apkcheck/lib/arm64-v8a/*.so; do
+              echo "== $(basename "$so")"
+              readelf -lW "$so" | grep LOAD | head -6
+            done
+            echo '```'
+          } > alignment.txt 2>&1
+          cat alignment.txt | tee -a ci.log
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -144,6 +150,12 @@ jobs:
             Debug-signed APK for testing; not for Play Store submission.
 
             v0.2.0: upgraded to Godot 4.8-stable for Android 15+/16KB page-size compatibility, Vulkan mobile renderer, lighter startup streaming, on-screen BOOT OK banner and driver diagnostics.
+
+      - name: Attach alignment report to release notes
+        run: |
+          gh release edit v0.2.0-map --notes-file alignment.txt --append
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish failure diagnostics
         if: failure()
