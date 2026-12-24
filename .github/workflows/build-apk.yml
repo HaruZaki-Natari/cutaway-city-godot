@@ -86,34 +86,6 @@ jobs:
             exit 1
           fi
 
-      - name: Install Android build template
-        run: |
-          set -o pipefail
-          (
-          set -e
-          TPL="$HOME/.local/share/godot/export_templates/4.4.1.stable/android_source.zip"
-          echo "Template zip: $TPL"
-          ls -lh "$TPL"
-          mkdir -p "$RUNNER_TEMP/android_tpl"
-          unzip -oq "$TPL" -d "$RUNNER_TEMP/android_tpl"
-          echo "Zip top level:"
-          ls -la "$RUNNER_TEMP/android_tpl"
-          echo "Zip depth 2:"
-          find "$RUNNER_TEMP/android_tpl" -maxdepth 2 | head -40
-          rm -rf ./android
-          mkdir -p ./android/build
-          if [ -d "$RUNNER_TEMP/android_tpl/android" ]; then
-            cp -r "$RUNNER_TEMP/android_tpl/android" ./android
-          elif [ -f "$RUNNER_TEMP/android_tpl/build.gradle" ]; then
-            cp -r "$RUNNER_TEMP/android_tpl/"* ./android/build/
-          else
-            cp -r "$RUNNER_TEMP/android_tpl/"* ./android/
-          fi
-          chmod +x ./android/build/gradlew 2>/dev/null || true
-          echo "Project android folder:"
-          find ./android -maxdepth 2 | head -30
-          ) 2>&1 | tee -a ci.log
-
       - name: Export Android APK (Debug)
         run: |
           set -o pipefail
@@ -140,6 +112,7 @@ jobs:
           name: "Cutaway City — 3D Open World Map (v0.1.0)"
           prerelease: true
           make_latest: false
+          overwrite_files: true
           files: build/android/*.apk
           body: |
             Stage 1: 3D open-world city map prototype built with Godot 4.4.1-stable.
