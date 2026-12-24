@@ -115,7 +115,7 @@ jobs:
             echo "### Android 16KB page-size verification"
             echo '```'
             echo "$ "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 $APK"
-            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -p -P 16 16384 "$APK" 2>&1 || echo "ZIPALIGN_P16_FAILED"
+            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 16384 "$APK" 2>&1 || echo "ZIPALIGN_P16_FAILED"
             for so in /tmp/apkcheck/lib/arm64-v8a/*.so; do
               echo "== $(basename "$so")"
               readelf -lW "$so" | grep LOAD | head -6
