@@ -91,7 +91,22 @@ jobs:
           set -o pipefail
           mkdir -p build/android
           "$GODOT_BIN" --headless --verbose --path . --export-debug "Android" \
-            build/android/CutawayCity-map-debug.apk 2>&1 | tee export.log
+            build/android/CutawayCity-unsigned.apk 2>&1 | tee export.log
+
+      - name: Align APK to 16KB and sign (debug)
+        run: |
+          set -e
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          keytool -genkeypair -keystore /tmp/debug.keystore -storepass android \
+            -keypass android -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000 -noprompt 2>/dev/null
+          "$BT/zipalign" -f -P 16 16384 build/android/CutawayCity-unsigned.apk \
+            build/android/CutawayCity-aligned.apk
+          "$BT/apksigner" sign --ks /tmp/debug.keystore --ks-pass pass:android \
+            --key-pass pass:android --ks-key-alias androiddebugkey \
+            --out build/android/CutawayCity-map-debug.apk build/android/CutawayCity-aligned.apk
+          "$BT/apksigner" verify --verbose build/android/CutawayCity-map-debug.apk
+          ls -lh build/android/CutawayCity-map-debug.apk
 
       - name: Smoke-test game runtime (headless)
         run: |
@@ -103,7 +118,7 @@ jobs:
         run: |
           set -e
           ls -lh build/android/*.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging build/android/CutawayCity-map-debug.apk | head -25
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging build/android/CutawayCity-map-debug.apk | head -25
 
       - name: Verify 16KB page-size compatibility
         run: |
@@ -140,7 +155,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CutawayCity-APK
-          path: build/android/*.apk
+          path: build/android/CutawayCity-map-debug.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -150,7 +165,7 @@ jobs:
           prerelease: false
           make_latest: true
           overwrite_files: true
-          files: build/android/*.apk
+          files: build/android/CutawayCity-map-debug.apk
           body_path: RELEASE_NOTES.md
 
       - name: Publish failure diagnostics
