@@ -25,6 +25,7 @@ var unit_sphere: SphereMesh
 var glow_tex: ImageTexture
 
 var current_chunk := Vector2i.ZERO
+var player_pos := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -548,7 +549,7 @@ func _make_multimesh(transforms: Array, mat: Material) -> MultiMeshInstance3D:
 func _blocked(pt: Vector2, r: float) -> bool:
 	var q := Rect2(pt.x - r, pt.y - r, r * 2.0, r * 2.0)
 	for b in solid_boxes:
-		if b.intersects_rect(q):
+		if b.intersects(q):
 			return true
 	return false
 

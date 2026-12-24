@@ -16,6 +16,7 @@ func _ready() -> void:
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.move_vector.connect(_on_overlay_move)
+	overlay.stats = stats
 	add_child(overlay)
 
 
@@ -26,6 +27,7 @@ func _on_overlay_move(v: Vector2) -> void:
 func set_stats(s: String) -> void:
 	stats = s
 	if overlay != null:
+		overlay.stats = s
 		overlay.queue_redraw()
 
 
@@ -33,13 +35,14 @@ class Overlay extends Control:
 	signal move_vector(vec: Vector2)
 
 	const JOY_R := 62.0
+	var stats := ""
 	var touch_index := -1
 	var joy_vec := Vector2.ZERO
 
 	func _joy_origin() -> Vector2:
 		return Vector2(112.0, size.y - 112.0)
 
-	func _input(event: InputEvent) -> bool:
+	func _input(event: InputEvent) -> void:
 		if event is InputEventScreenTouch:
 			if event.pressed:
 				if touch_index == -1 and event.position.x < size.x * 0.5 and event.position.y > size.y * 0.32:
@@ -50,7 +53,6 @@ class Overlay extends Control:
 		elif event is InputEventScreenDrag:
 			if event.index == touch_index:
 				_update_joy(event.position)
-		return false
 
 	func _update_joy(p: Vector2) -> void:
 		var d: Vector2 = (p - _joy_origin()).limit_length(JOY_R)
