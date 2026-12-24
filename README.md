@@ -12,8 +12,8 @@
 **ยังไม่มี** NPC, ภารกิจ, การต่อสู้, ระบบเซฟ — จะเพิ่มทีละขั้นหลังแมพติดมือถือลื่นแล้ว
 
 ## โหลด APK ติดตั้งทดสอบ
-- โหลดตรง ๆ: [CutawayCity-map-debug.apk (v0.1.0-map, ~27 MB)](https://github.com/HaruZaki-Natari/cutaway-city-godot/releases/download/v0.1.0-map/CutawayCity-map-debug.apk)
-- หรือเข้าแท็บ **Releases** ของ repo → `v0.1.0-map`
+- โหลดตรง ๆ: [CutawayCity-map-debug.apk (v0.1.1-map)](https://github.com/HaruZaki-Natari/cutaway-city-godot/releases/download/v0.1.1-map/CutawayCity-map-debug.apk)
+- หรือเข้าแท็บ **Releases** ของ repo → `v0.1.1-map`
 
 ติดตั้งบนมือถือ Android (อนุญาต "ติดตั้งจากแหล่งที่ไม่รู้จัก" เมื่อระบบถาม)
 

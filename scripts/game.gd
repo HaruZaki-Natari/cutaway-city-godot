@@ -37,6 +37,7 @@ func _ready() -> void:
 	hud = TouchHud.new()
 	add_child(hud)
 	hud.move_vector.connect(_on_move_vector)
+	print("[BOOT] scene ready, chunks=", map.loaded.size(), " player=", player.global_position)
 
 
 func _setup_environment() -> void:

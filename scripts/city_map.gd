@@ -211,7 +211,7 @@ func update_streaming(pos: Vector3, instant: bool = false) -> void:
 		var immediate: Array[Vector2i] = []
 		for key in pending:
 			var d: Vector2i = key - cc
-			if absi(d.x) <= 1 and absi(d.y) <= 1:
+			if d == Vector2i.ZERO:
 				immediate.append(key)
 		for key in immediate:
 			pending.erase(key)

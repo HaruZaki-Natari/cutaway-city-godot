@@ -114,10 +114,10 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0-map
-          name: "Cutaway City — 3D Open World Map (v0.1.0)"
+          tag_name: v0.1.1-map
+          name: "Cutaway City — 3D Open World Map (v0.1.1, Vulkan mobile)"
           prerelease: true
-          make_latest: false
+          make_latest: true
           overwrite_files: true
           files: build/android/*.apk
           body: |
@@ -129,6 +129,8 @@ jobs:
             - On-screen FPS / chunk stats for performance testing
 
             Debug-signed APK for testing; not for Play Store submission.
+
+            v0.1.1: Android now uses the Vulkan mobile renderer with lighter startup streaming + on-screen BOOT OK banner.
 
       - name: Publish failure diagnostics
         if: failure()

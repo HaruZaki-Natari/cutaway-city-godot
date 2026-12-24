@@ -13,11 +13,12 @@ var overlay: Control
 
 func _ready() -> void:
 	overlay = Overlay.new()
+	add_child(overlay)
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.size = get_viewport().get_visible_rect().size
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.move_vector.connect(_on_overlay_move)
 	overlay.stats = stats
-	add_child(overlay)
 
 
 func _on_overlay_move(v: Vector2) -> void:
@@ -69,7 +70,17 @@ class Overlay extends Control:
 		move_vector.emit(Vector2.ZERO)
 		queue_redraw()
 
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED:
+			queue_redraw()
+
 	func _draw() -> void:
+		# Always-visible boot confirmation banner (proves HUD is alive on frame 1).
+		var banner := Rect2(0.0, size.y - 38.0, size.x, 38.0)
+		draw_rect(banner, Color(0.06, 0.22, 0.24, 0.82))
+		draw_string(ThemeDB.fallback_font, Vector2(24.0, size.y - 12.0),
+			"CUTAWAY CITY 3D  |  BOOT OK  |  " + stats,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.70, 1.0, 0.92, 1.0))
 		var c := _joy_origin()
 		draw_circle(c, JOY_R + 10.0, Color(0.04, 0.06, 0.11, 0.50))
 		draw_arc(c, JOY_R, 0.0, TAU, 32, Color(0.62, 0.90, 0.96, 0.40), 2.0)
