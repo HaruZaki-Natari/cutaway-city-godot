@@ -53,13 +53,13 @@ jobs:
           mkdir -p .godot-bin "$HOME/.local/share/godot/export_templates/4.4.1.stable"
           echo "Downloading Godot release assets via gh CLI..."
           gh release download "${GODOT_VERSION}" --repo godotengine/godot \
-            --pattern "Godot_${GODOT_VERSION}_linux.x86_64.zip" --dir .
-          mv "Godot_${GODOT_VERSION}_linux.x86_64.zip" godot.zip
+            --pattern "Godot_v${GODOT_VERSION}_linux.x86_64.zip" --dir .
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64.zip" godot.zip
           unzip -oq godot.zip -d .godot-bin
           chmod +x "$GODOT_BIN"
           gh release download "${GODOT_VERSION}" --repo godotengine/godot \
-            --pattern "Godot_${GODOT_VERSION}_export_templates.tpz" --dir .
-          mv "Godot_${GODOT_VERSION}_export_templates.tpz" templates.tpz
+            --pattern "Godot_v${GODOT_VERSION}_export_templates.tpz" --dir .
+          mv "Godot_v${GODOT_VERSION}_export_templates.tpz" templates.tpz
           echo "Unpacking templates..."
           unzip -oq templates.tpz
           ls -la templates | head -20
