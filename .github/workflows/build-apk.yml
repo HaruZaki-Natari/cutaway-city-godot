@@ -93,6 +93,12 @@ jobs:
           "$GODOT_BIN" --headless --verbose --path . --export-debug "Android" \
             build/android/CutawayCity-map-debug.apk 2>&1 | tee export.log
 
+      - name: Smoke-test game runtime (headless)
+        run: |
+          set -o pipefail
+          timeout 60 "$GODOT_BIN" --headless --path . --quit-after 90 2>&1 | tee runtime.log
+          grep -iE "SCRIPT ERROR|ERROR:|Invalid |Attempt to call|null instance" runtime.log || true
+
       - name: Inspect APK
         run: |
           set -e
@@ -131,6 +137,8 @@ jobs:
             echo "CI failure diagnostics"
             echo "=== ci.log (tail 200) ==="
             tail -n 200 ci.log 2>/dev/null || true
+            echo "=== runtime.log (tail 150) ==="
+            tail -n 150 runtime.log 2>/dev/null || true
             echo "=== import.log (tail 100) ==="
             tail -n 100 import.log 2>/dev/null || true
             echo "=== export.log errors ==="
