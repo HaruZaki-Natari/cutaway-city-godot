@@ -3,8 +3,8 @@ CI failure diagnostics
 Downloading Godot release assets via gh CLI...
 Unpacking templates...
 total 1925956
-drwxr-xr-x 2 runner runner      4096 Dec 24 05:47 .
-drwxr-xr-x 7 runner runner      4096 Dec 24 05:47 ..
+drwxr-xr-x 2 runner runner      4096 Dec 24 05:59 .
+drwxr-xr-x 7 runner runner      4096 Dec 24 05:59 ..
 -rw-r--r-- 1 runner runner 123921270 Mar 26  2025 android_debug.apk
 -rw-r--r-- 1 runner runner 104336601 Mar 26  2025 android_release.apk
 -rw-r--r-- 1 runner runner 209083432 Mar 26  2025 android_source.zip
@@ -24,11 +24,11 @@ drwxr-xr-x 7 runner runner      4096 Dec 24 05:47 ..
 -rw-r--r-- 1 runner runner  12111527 Mar 26  2025 web_dlink_debug.zip
 Download step finished
 Template zip: /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
--rw-r--r-- 1 runner runner 200M Dec 24 05:47 /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
+-rw-r--r-- 1 runner runner 200M Dec 24 05:59 /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
 Zip top level:
 total 84
-drwxr-xr-x  8 runner runner  4096 Dec 24 05:47 .
-drwxr-xr-x  5 runner runner  4096 Dec 24 05:47 ..
+drwxr-xr-x  8 runner runner  4096 Dec 24 05:59 .
+drwxr-xr-x  5 runner runner  4096 Dec 24 05:59 ..
 -rw-rw-r--  1 runner runner  2365 Mar 25  2025 AndroidManifest.xml
 drwxrwxr-x  3 runner runner  4096 Mar 25  2025 assetPacks
 drwxrwxr-x  2 runner runner  4096 Mar 25  2025 assets
@@ -125,10 +125,30 @@ update_script_paths_documentation: end
 loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
-cannot connect to daemon at tcp:5037: Connection refused
-=== export.log (tail 120) ===
+=== export.log errors ===
+Loading resource: /home/runner/.config/godot/editor_settings-4.4.tres
+EditorTheme: Generating new theme for the config '66886095'.
+ERROR: Cannot export project with preset "Android" due to configuration errors:
+ERROR: Project export for preset "Android" failed.
+=== export.log (tail 150) ===
+WorkerThreadPool: 4 threads, 3 max low-priority.
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+JoypadLinux: udev enabled and loaded successfully.
+Using "default" pen tablet driver...
 
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 4052744068
+EDITOR API HASH: 910296392
+Loading resource: /home/runner/.config/godot/editor_settings-4.4.tres
+EditorSettings: Load OK!
+EditorTheme: Generating new theme for the config '66886095'.
+EditorTheme: Generating new icons.
+EditorTheme: Generating new fonts.
+EditorTheme: Generating new styles.
+Loading resource: /home/runner/.cache/godot/editor_doc_cache-4.4.res
+Loaded system CA certificates
 first_scan_filesystem: begin: Project initialization steps: 5
 	first_scan_filesystem: step 0: Scanning file structure...
 	first_scan_filesystem: step 1: Loading global class names...
@@ -146,3 +166,9 @@ loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
 cannot connect to daemon at tcp:5037: Connection refused
+EditorSettings: Save OK!
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Orphan StringName: Node (static: 5, total: 6)
+StringName: 1 unclaimed string names at exit.
