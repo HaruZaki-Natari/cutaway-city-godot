@@ -1,9 +1,6 @@
 CI failure diagnostics
 === ci.log (tail 200) ===
-Downloading Godot binary...
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
+Downloading Godot release assets via gh CLI...
+no assets match the file pattern
 === import.log (tail 100) ===
 === export.log (tail 120) ===
