@@ -51,14 +51,15 @@ jobs:
           (
           set -e
           mkdir -p .godot-bin "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          echo "Downloading Godot binary..."
-          curl -fL --retry 3 --retry-delay 3 -o godot.zip \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_linux.x86_64.zip"
+          echo "Downloading Godot release assets via gh CLI..."
+          gh release download "${GODOT_VERSION}" --repo godotengine/godot \
+            --pattern "Godot_${GODOT_VERSION}_linux.x86_64.zip" --dir .
+          mv "Godot_${GODOT_VERSION}_linux.x86_64.zip" godot.zip
           unzip -oq godot.zip -d .godot-bin
           chmod +x "$GODOT_BIN"
-          echo "Downloading export templates..."
-          curl -fL --retry 3 --retry-delay 3 -o templates.tpz \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_export_templates.tpz"
+          gh release download "${GODOT_VERSION}" --repo godotengine/godot \
+            --pattern "Godot_${GODOT_VERSION}_export_templates.tpz" --dir .
+          mv "Godot_${GODOT_VERSION}_export_templates.tpz" templates.tpz
           echo "Unpacking templates..."
           unzip -oq templates.tpz
           ls -la templates | head -20
@@ -66,6 +67,8 @@ jobs:
           rm -rf templates templates.tpz godot.zip
           echo "Download step finished"
           ) 2>&1 | tee -a ci.log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify toolchain
         run: |
