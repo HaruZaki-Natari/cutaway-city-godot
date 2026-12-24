@@ -3,8 +3,8 @@ CI failure diagnostics
 Downloading Godot release assets via gh CLI...
 Unpacking templates...
 total 1925956
-drwxr-xr-x 2 runner runner      4096 Dec 24 05:02 .
-drwxr-xr-x 7 runner runner      4096 Dec 24 05:02 ..
+drwxr-xr-x 2 runner runner      4096 Dec 24 05:12 .
+drwxr-xr-x 7 runner runner      4096 Dec 24 05:12 ..
 -rw-r--r-- 1 runner runner 123921270 Mar 26  2025 android_debug.apk
 -rw-r--r-- 1 runner runner 104336601 Mar 26  2025 android_release.apk
 -rw-r--r-- 1 runner runner 209083432 Mar 26  2025 android_source.zip
@@ -41,49 +41,7 @@ update_scripts_classes: begin: Registering global classes... steps: 4
 	update_scripts_classes: step 3: TouchHud
 update_scripts_classes: end
 update_script_paths_documentation: begin: Updating scripts documentation steps: 4
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:182)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Cannot find member "intersects_rect" in base "Rect2".
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-SCRIPT ERROR: Parse Error: Function "intersects_rect()" not found in base Rect2.
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-ERROR: Failed to load script "res://scripts/city_map.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:3022)
 	update_script_paths_documentation: step 0: city_map.gd
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:182)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Cannot find member "intersects_rect" in base "Rect2".
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-SCRIPT ERROR: Parse Error: Function "intersects_rect()" not found in base Rect2.
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:182)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Identifier "player_pos" not declared in the current scope.
-          at: GDScript::reload (res://scripts/city_map.gd:247)
-SCRIPT ERROR: Parse Error: Cannot find member "intersects_rect" in base "Rect2".
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-SCRIPT ERROR: Parse Error: Function "intersects_rect()" not found in base Rect2.
-          at: GDScript::reload (res://scripts/city_map.gd:551)
-SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
-          at: GDScript::reload (res://scripts/player.gd:0)
-SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is "_input(InputEvent) -> void".
-          at: GDScript::reload (res://scripts/touch_hud.gd:42)
-SCRIPT ERROR: Parse Error: Identifier "stats" not declared in the current scope.
-          at: GDScript::reload (res://scripts/touch_hud.gd:84)
-SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
-          at: GDScript::reload (res://scripts/game.gd:0)
-ERROR: Failed to load script "res://scripts/game.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:3022)
 	update_script_paths_documentation: step 1: game.gd
 	update_script_paths_documentation: step 2: player.gd
 	update_script_paths_documentation: step 3: touch_hud.gd
@@ -93,3 +51,23 @@ loading_editor_layout: begin: Loading editor steps: 5
 loading_editor_layout: end
 cannot connect to daemon at tcp:5037: Connection refused
 === export.log (tail 120) ===
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+first_scan_filesystem: begin: Project initialization steps: 5
+	first_scan_filesystem: step 0: Scanning file structure...
+	first_scan_filesystem: step 1: Loading global class names...
+	first_scan_filesystem: step 2: Verifying GDExtensions...
+	first_scan_filesystem: step 3: Creating autoload scripts...
+	first_scan_filesystem: step 4: Initializing plugins...
+	first_scan_filesystem: step 5: Starting file scan...
+first_scan_filesystem: end
+ERROR: Cannot export project with preset "Android" due to configuration errors:
+Android build template not installed in the project. Install it from the Project menu.
+
+   at: _fs_changed (editor/editor_node.cpp:1087)
+ERROR: Project export for preset "Android" failed.
+   at: _fs_changed (editor/editor_node.cpp:1103)
+loading_editor_layout: begin: Loading editor steps: 5
+	loading_editor_layout: step 0: Loading editor layout...
+loading_editor_layout: end
+cannot connect to daemon at tcp:5037: Connection refused
