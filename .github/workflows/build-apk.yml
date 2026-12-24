@@ -101,14 +101,17 @@ jobs:
           echo "Zip depth 2:"
           find "$RUNNER_TEMP/android_tpl" -maxdepth 2 | head -40
           rm -rf ./android
+          mkdir -p ./android/build
           if [ -d "$RUNNER_TEMP/android_tpl/android" ]; then
             cp -r "$RUNNER_TEMP/android_tpl/android" ./android
+          elif [ -f "$RUNNER_TEMP/android_tpl/build.gradle" ]; then
+            cp -r "$RUNNER_TEMP/android_tpl/"* ./android/build/
           else
-            mkdir -p ./android
             cp -r "$RUNNER_TEMP/android_tpl/"* ./android/
           fi
+          chmod +x ./android/build/gradlew 2>/dev/null || true
           echo "Project android folder:"
-          find ./android -maxdepth 3 | head -40
+          find ./android -maxdepth 2 | head -30
           ) 2>&1 | tee -a ci.log
 
       - name: Export Android APK (Debug)
