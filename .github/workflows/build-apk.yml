@@ -118,7 +118,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/android
-          "$GODOT_BIN" --headless --path . --export-debug "Android" \
+          "$GODOT_BIN" --headless --verbose --path . --export-debug "Android" \
             build/android/CutawayCity-map-debug.apk 2>&1 | tee export.log
 
       - name: Inspect APK
@@ -160,8 +160,10 @@ jobs:
             tail -n 200 ci.log 2>/dev/null || true
             echo "=== import.log (tail 100) ==="
             tail -n 100 import.log 2>/dev/null || true
-            echo "=== export.log (tail 120) ==="
-            tail -n 120 export.log 2>/dev/null || true
+            echo "=== export.log errors ==="
+            grep -iE "error|exception|failed|config|gradle|sdk|keystore" export.log 2>/dev/null | tail -n 80 || true
+            echo "=== export.log (tail 150) ==="
+            tail -n 150 export.log 2>/dev/null || true
           } > ci-failure.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
