@@ -3,8 +3,8 @@ CI failure diagnostics
 Downloading Godot release assets via gh CLI...
 Unpacking templates...
 total 1925956
-drwxr-xr-x 2 runner runner      4096 Dec 24 06:03 .
-drwxr-xr-x 7 runner runner      4096 Dec 24 06:03 ..
+drwxr-xr-x 2 runner runner      4096 Dec 24 06:10 .
+drwxr-xr-x 7 runner runner      4096 Dec 24 06:10 ..
 -rw-r--r-- 1 runner runner 123921270 Mar 26  2025 android_debug.apk
 -rw-r--r-- 1 runner runner 104336601 Mar 26  2025 android_release.apk
 -rw-r--r-- 1 runner runner 209083432 Mar 26  2025 android_source.zip
@@ -24,11 +24,11 @@ drwxr-xr-x 7 runner runner      4096 Dec 24 06:03 ..
 -rw-r--r-- 1 runner runner  12111527 Mar 26  2025 web_dlink_debug.zip
 Download step finished
 Template zip: /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
--rw-r--r-- 1 runner runner 200M Dec 24 06:03 /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
+-rw-r--r-- 1 runner runner 200M Dec 24 06:10 /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
 Zip top level:
 total 84
-drwxr-xr-x  8 runner runner  4096 Dec 24 06:04 .
-drwxr-xr-x  5 runner runner  4096 Dec 24 06:04 ..
+drwxr-xr-x  8 runner runner  4096 Dec 24 06:11 .
+drwxr-xr-x  5 runner runner  4096 Dec 24 06:11 ..
 -rw-rw-r--  1 runner runner  2365 Mar 25  2025 AndroidManifest.xml
 drwxrwxr-x  3 runner runner  4096 Mar 25  2025 assetPacks
 drwxrwxr-x  2 runner runner  4096 Mar 25  2025 assets
@@ -125,13 +125,10 @@ update_script_paths_documentation: end
 loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
-cannot connect to daemon at tcp:5037: Connection refused
 === export.log errors ===
 Loading resource: /home/runner/.config/godot/editor_settings-4.4.tres
 EditorTheme: Generating new theme for the config '66886095'.
 ERROR: Cannot export project with preset "Android" due to configuration errors:
-"Min SDK" can only be overridden when "Use Gradle Build" is enabled.
-"Target SDK" can only be overridden when "Use Gradle Build" is enabled.
 ERROR: Project export for preset "Android" failed.
 === export.log (tail 150) ===
 WorkerThreadPool: 4 threads, 3 max low-priority.
@@ -161,8 +158,6 @@ first_scan_filesystem: begin: Project initialization steps: 5
 	first_scan_filesystem: step 5: Starting file scan...
 first_scan_filesystem: end
 ERROR: Cannot export project with preset "Android" due to configuration errors:
-"Min SDK" can only be overridden when "Use Gradle Build" is enabled.
-"Target SDK" can only be overridden when "Use Gradle Build" is enabled.
 
    at: _fs_changed (editor/editor_node.cpp:1087)
 ERROR: Project export for preset "Android" failed.
