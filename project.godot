@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; Cutaway City - Godot 4.4.1-stable | 3D Open World (mobile-first)
+; Cutaway City - Godot 4.8-stable | 3D Open World (mobile-first)
 
 config_version=5
 
@@ -32,7 +32,7 @@ common/physics_ticks_per_second=60
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=1
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1

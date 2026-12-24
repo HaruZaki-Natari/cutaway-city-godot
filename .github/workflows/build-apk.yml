@@ -139,15 +139,10 @@ jobs:
           } > alignment.txt 2>&1
           cat alignment.txt | tee -a ci.log
           cat > RELEASE_NOTES.md <<'NOTES'
-          Stage 1: 3D open-world city map prototype built with Godot 4.8-stable.
+          DIAGNOSTIC BUILD (v0.3.0) - Godot 4.8-stable, GLES3 mobile renderer, 16KB native libs.
 
-          - Chunk-streamed procedural city (no hard world edge)
-          - Roads, sidewalks, crosswalks, lamps, trees, parked cars, cutaway buildings
-          - Walkable low-poly avatar with virtual joystick + WASD
-          - On-screen FPS / renderer / chunk stats for performance testing
-          - Android 16KB page-size compatible (Godot 4.8 native libraries)
-
-          Debug-signed APK for testing; not for Play Store submission.
+          Shows a bright green boot screen with STEP 1/6 to STEP 6/6 before the 3D city loads.
+          Tell which STEP (if any) appears so we can pinpoint the failure on your device.
           NOTES
           cat alignment.txt >> RELEASE_NOTES.md
 
@@ -160,8 +155,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0-map
-          name: "Cutaway City — 3D Open World Map (v0.2.0, Godot 4.8 / 16KB)"
+          tag_name: v0.3.0-diag
+          name: "Cutaway City — Android Diagnostic APK (v0.3.0)"
           prerelease: false
           make_latest: true
           overwrite_files: true
