@@ -3,8 +3,8 @@ CI failure diagnostics
 Downloading Godot release assets via gh CLI...
 Unpacking templates...
 total 1925956
-drwxr-xr-x 2 runner runner      4096 Dec 24 05:22 .
-drwxr-xr-x 7 runner runner      4096 Dec 24 05:21 ..
+drwxr-xr-x 2 runner runner      4096 Dec 24 05:33 .
+drwxr-xr-x 7 runner runner      4096 Dec 24 05:32 ..
 -rw-r--r-- 1 runner runner 123921270 Mar 26  2025 android_debug.apk
 -rw-r--r-- 1 runner runner 104336601 Mar 26  2025 android_release.apk
 -rw-r--r-- 1 runner runner 209083432 Mar 26  2025 android_source.zip
@@ -23,6 +23,107 @@ drwxr-xr-x 7 runner runner      4096 Dec 24 05:21 ..
 -rw-r--r-- 1 runner runner  10702170 Mar 26  2025 web_debug.zip
 -rw-r--r-- 1 runner runner  12111527 Mar 26  2025 web_dlink_debug.zip
 Download step finished
+Template zip: /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
+-rw-r--r-- 1 runner runner 200M Dec 24 05:33 /home/runner/.local/share/godot/export_templates/4.4.1.stable/android_source.zip
+Zip top level:
+total 84
+drwxr-xr-x  8 runner runner  4096 Dec 24 05:33 .
+drwxr-xr-x  5 runner runner  4096 Dec 24 05:33 ..
+-rw-rw-r--  1 runner runner  2365 Mar 25  2025 AndroidManifest.xml
+drwxrwxr-x  3 runner runner  4096 Mar 25  2025 assetPacks
+drwxrwxr-x  2 runner runner  4096 Mar 25  2025 assets
+-rw-rw-r--  1 runner runner 10181 Mar 25  2025 build.gradle
+-rw-rw-r--  1 runner runner 14056 Mar 25  2025 config.gradle
+drwxrwxr-x  3 runner runner  4096 Mar 25  2025 gradle
+-rw-rw-r--  1 runner runner  1180 Mar 25  2025 gradle.properties
+-rwxrwxr-x  1 runner runner  5766 Mar 25  2025 gradlew
+-rw-rw-r--  1 runner runner  2763 Mar 25  2025 gradlew.bat
+drwxr-xr-x  4 runner runner  4096 Mar 26  2025 libs
+drwxrwxr-x 44 runner runner  4096 Mar 25  2025 res
+-rw-rw-r--  1 runner runner   554 Mar 25  2025 settings.gradle
+drwxrwxr-x  3 runner runner  4096 Mar 25  2025 src
+Zip depth 2:
+/home/runner/work/_temp/android_tpl
+/home/runner/work/_temp/android_tpl/gradle.properties
+/home/runner/work/_temp/android_tpl/res
+/home/runner/work/_temp/android_tpl/res/values-hi
+/home/runner/work/_temp/android_tpl/res/values-lv
+/home/runner/work/_temp/android_tpl/res/values-it
+/home/runner/work/_temp/android_tpl/res/values-sr
+/home/runner/work/_temp/android_tpl/res/values-tl
+/home/runner/work/_temp/android_tpl/res/values-zh-rHK
+/home/runner/work/_temp/android_tpl/res/values-th
+/home/runner/work/_temp/android_tpl/res/values-ro
+/home/runner/work/_temp/android_tpl/res/values-zh-rTW
+/home/runner/work/_temp/android_tpl/res/values-tr
+/home/runner/work/_temp/android_tpl/res/values-ar
+/home/runner/work/_temp/android_tpl/res/values-sk
+/home/runner/work/_temp/android_tpl/res/values-ja
+/home/runner/work/_temp/android_tpl/res/values-vi
+/home/runner/work/_temp/android_tpl/res/values-pl
+/home/runner/work/_temp/android_tpl/res/values-fi
+/home/runner/work/_temp/android_tpl/res/values-lt
+/home/runner/work/_temp/android_tpl/res/values-zh
+/home/runner/work/_temp/android_tpl/res/values-es
+/home/runner/work/_temp/android_tpl/res/values-el
+/home/runner/work/_temp/android_tpl/res/values-es-rES
+/home/runner/work/_temp/android_tpl/res/values-nb
+/home/runner/work/_temp/android_tpl/res/values-uk
+/home/runner/work/_temp/android_tpl/res/values-sv
+/home/runner/work/_temp/android_tpl/res/values-de
+/home/runner/work/_temp/android_tpl/res/values-ko
+/home/runner/work/_temp/android_tpl/res/values-en
+/home/runner/work/_temp/android_tpl/res/values-in
+/home/runner/work/_temp/android_tpl/res/values-pt
+/home/runner/work/_temp/android_tpl/res/values-nl
+/home/runner/work/_temp/android_tpl/res/values-sl
+/home/runner/work/_temp/android_tpl/res/values-da
+/home/runner/work/_temp/android_tpl/res/values-cs
+/home/runner/work/_temp/android_tpl/res/values-ru
+/home/runner/work/_temp/android_tpl/res/values-bg
+/home/runner/work/_temp/android_tpl/res/values-iw
+/home/runner/work/_temp/android_tpl/res/values-ca
+Project android folder:
+./android
+./android/gradle.properties
+./android/res
+./android/res/values-hi
+./android/res/values-hi/godot_project_name_string.xml
+./android/res/values-lv
+./android/res/values-lv/godot_project_name_string.xml
+./android/res/values-it
+./android/res/values-it/godot_project_name_string.xml
+./android/res/values-sr
+./android/res/values-sr/godot_project_name_string.xml
+./android/res/values-tl
+./android/res/values-tl/godot_project_name_string.xml
+./android/res/values-zh-rHK
+./android/res/values-zh-rHK/godot_project_name_string.xml
+./android/res/values-th
+./android/res/values-th/godot_project_name_string.xml
+./android/res/values-ro
+./android/res/values-ro/godot_project_name_string.xml
+./android/res/values-zh-rTW
+./android/res/values-zh-rTW/godot_project_name_string.xml
+./android/res/values-tr
+./android/res/values-tr/godot_project_name_string.xml
+./android/res/values-ar
+./android/res/values-ar/godot_project_name_string.xml
+./android/res/values-sk
+./android/res/values-sk/godot_project_name_string.xml
+./android/res/values-ja
+./android/res/values-ja/godot_project_name_string.xml
+./android/res/values-vi
+./android/res/values-vi/godot_project_name_string.xml
+./android/res/values-pl
+./android/res/values-pl/godot_project_name_string.xml
+./android/res/values-fi
+./android/res/values-fi/godot_project_name_string.xml
+./android/res/values-lt
+./android/res/values-lt/godot_project_name_string.xml
+./android/res/values-zh
+./android/res/values-zh/godot_project_name_string.xml
+./android/res/values-es
 === import.log (tail 100) ===
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
