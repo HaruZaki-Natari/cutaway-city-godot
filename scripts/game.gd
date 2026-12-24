@@ -93,9 +93,10 @@ func _process(delta: float) -> void:
 	if stats_timer >= 0.2:
 		stats_timer = 0.0
 		var cc: Vector2i = map.current_chunk
-		hud.set_stats("FPS %d  |  Chunk %d,%d  |  Pos %.1f, %.1f  |  Loaded %d  |  Queued %d" % [
+		hud.set_stats("%s  |  FPS %d  |  Chunk %d,%d  |  Pos %.1f,%.1f  |  Chunks %d" % [
+			RenderingServer.get_rendering_driver_name(),
 			Engine.get_frames_per_second(),
 			cc.x, cc.y,
 			player.global_position.x, player.global_position.z,
-			map.loaded.size(), map.pending.size(),
+			map.loaded.size(),
 		])

@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  GODOT_VERSION: 4.4.1-stable
-  GODOT_BIN: ${{ github.workspace }}/.godot-bin/Godot_v4.4.1-stable_linux.x86_64
+  GODOT_VERSION: 4.8-stable
+  GODOT_BIN: ${{ github.workspace }}/.godot-bin/Godot_v4.8-stable_linux.x86_64
 
 jobs:
   export-android:
@@ -50,7 +50,7 @@ jobs:
           set -o pipefail
           (
           set -e
-          mkdir -p .godot-bin "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          mkdir -p .godot-bin "$HOME/.local/share/godot/export_templates/4.8.stable"
           echo "Downloading Godot release assets via gh CLI..."
           gh release download "${GODOT_VERSION}" --repo godotengine/godot \
             --pattern "Godot_v${GODOT_VERSION}_linux.x86_64.zip" --dir .
@@ -63,7 +63,7 @@ jobs:
           echo "Unpacking templates..."
           unzip -oq templates.tpz
           ls -la templates | head -20
-          cp -r templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+          cp -r templates/* "$HOME/.local/share/godot/export_templates/4.8.stable/"
           rm -rf templates templates.tpz godot.zip
           echo "Download step finished"
           ) 2>&1 | tee -a ci.log
@@ -74,7 +74,7 @@ jobs:
         run: |
           set -e
           "$GODOT_BIN" --version
-          ls "$HOME/.local/share/godot/export_templates/4.4.1.stable" | head -20
+          ls "$HOME/.local/share/godot/export_templates/4.8.stable" | head -20
           java -version
 
       - name: Import project and check scripts
@@ -105,6 +105,19 @@ jobs:
           ls -lh build/android/*.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging build/android/CutawayCity-map-debug.apk | head -25
 
+      - name: Verify 16KB page-size compatibility
+        run: |
+          set -e
+          APK=build/android/CutawayCity-map-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 "$APK"
+          echo "zipalign -P 16: OK"
+          mkdir -p /tmp/apkcheck
+          unzip -oq "$APK" "lib/arm64-v8a/*.so" -d /tmp/apkcheck
+          for so in /tmp/apkcheck/lib/arm64-v8a/*.so; do
+            echo "== $(basename "$so") ELF LOAD segments:"
+            readelf -lW "$so" | grep LOAD | head -6
+          done
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -114,14 +127,14 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.1-map
-          name: "Cutaway City — 3D Open World Map (v0.1.1, Vulkan mobile)"
-          prerelease: true
+          tag_name: v0.2.0-map
+          name: "Cutaway City — 3D Open World Map (v0.2.0, Godot 4.8 / 16KB)"
+          prerelease: false
           make_latest: true
           overwrite_files: true
           files: build/android/*.apk
           body: |
-            Stage 1: 3D open-world city map prototype built with Godot 4.4.1-stable.
+            Stage 1: 3D open-world city map prototype built with Godot 4.8-stable.
 
             - Chunk-streamed procedural city (no hard world edge)
             - Roads, sidewalks, crosswalks, lamps, trees, parked cars, cutaway buildings
@@ -130,7 +143,7 @@ jobs:
 
             Debug-signed APK for testing; not for Play Store submission.
 
-            v0.1.1: Android now uses the Vulkan mobile renderer with lighter startup streaming + on-screen BOOT OK banner.
+            v0.2.0: upgraded to Godot 4.8-stable for Android 15+/16KB page-size compatibility, Vulkan mobile renderer, lighter startup streaming, on-screen BOOT OK banner and driver diagnostics.
 
       - name: Publish failure diagnostics
         if: failure()

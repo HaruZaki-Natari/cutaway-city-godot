@@ -1,4 +1,4 @@
-# Cutaway City (Godot 4.4.1 — 3D Open World)
+# Cutaway City (Godot 4.8 — 3D Open World)
 
 เกมแนว **Open World 3D มุมมอง 3/4** ได้แรงบันดาลใจจาก Sugma Games / Streets of Rogue 2 (สร้างสรรค์ใหม่ทั้งหมด ไม่ใช้ asset หรือชื่อการค้าของเกมต้นฉบับ) พัฒนาแบบ **ค่อย ๆ ไปทีละขั้น** เริ่มจาก **ตัวแมพก่อน** เพื่อให้พื้นฐานเสถียรบนมือถือก่อนเพิ่มระบบเกม
 
@@ -12,8 +12,8 @@
 **ยังไม่มี** NPC, ภารกิจ, การต่อสู้, ระบบเซฟ — จะเพิ่มทีละขั้นหลังแมพติดมือถือลื่นแล้ว
 
 ## โหลด APK ติดตั้งทดสอบ
-- โหลดตรง ๆ: [CutawayCity-map-debug.apk (v0.1.1-map)](https://github.com/HaruZaki-Natari/cutaway-city-godot/releases/download/v0.1.1-map/CutawayCity-map-debug.apk)
-- หรือเข้าแท็บ **Releases** ของ repo → `v0.1.1-map`
+- โหลดตรง ๆ: [CutawayCity-map-debug.apk (v0.2.0-map)](https://github.com/HaruZaki-Natari/cutaway-city-godot/releases/download/v0.2.0-map/CutawayCity-map-debug.apk)
+- หรือเข้าแท็บ **Releases** ของ repo → `v0.2.0-map`
 
 ติดตั้งบนมือถือ Android (อนุญาต "ติดตั้งจากแหล่งที่ไม่รู้จัก" เมื่อระบบถาม)
 
@@ -21,13 +21,13 @@ APK นี้เซ็นด้วย debug keystore **เหมาะสำห�
 
 ## Build เองผ่าน GitHub Actions
 ทุกครั้งที่ push ขึ้น branch นี้ GitHub Actions (`Build Godot 4 Android APK`) จะ:
-1. โหลด Godot 4.4.1-stable + export templates
+1. โหลด Godot 4.8-stable + export templates
 2. ตั้งค่า Android SDK 35 / JDK 17 บน `ubuntu-latest`
 3. ตรวจImportโปรเจกต์ (fail ทันทีถ้า GDScript มี parse error)
 4. Export `CutawayCity-map-debug.apk` → อัปโหลด artifact + ปล่อยเป็น GitHub Release
 
 ## เปิดโปรเจกต์ใน Godot Editor
-ใช้ **Godot 4.4.1-stable** (Standard, ไม่ใช่ .NET) เปิด `project.godot` แล้วกด F5
+ใช้ **Godot 4.8-stable** (Standard, ไม่ใช่ .NET) เปิด `project.godot` แล้วกด F5
 
 ## แผนถัดไป (ทีละขั้น)
 1. ✅ Stage 1 — แมพ 3D Open World + เดินทดสอบ + ท่อ APK
